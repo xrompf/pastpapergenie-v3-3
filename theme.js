@@ -18,7 +18,7 @@ ppgApply();
 
     var banner = document.createElement('div');
     banner.id = 'ppg-cookie-popup';
-    banner.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;padding:12px 16px;background:var(--page,#fff);color:var(--ink,#111);border:1px solid var(--bline,#9db9d4);border-radius:calc(var(--r,4px) * 2);box-shadow:0 6px 24px rgba(0,20,50,0.25);z-index:99999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font,sans-serif);font-size:13px;box-sizing:border-box;';
+    banner.style.cssText = 'position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;padding:12px 16px;background:var(--page,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccc);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);z-index:9999;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font:13px var(--font,Arial,sans-serif);';
 
     var msg = document.createElement('div');
     msg.style.cssText = 'flex:1 1 280px;line-height:1.4;';
@@ -62,3 +62,23 @@ ppgApply();
   }
 })();
 
+// Add the requested Monetag tags only to the ten pages in the site's navigation.
+(function () {
+  var pages = ['start.html', 'select.html', 'anime.html', 'movies.html', 'chat.html', 'search.html', 'tools.html', 'ai.html', 'settings.html', 'about-us.html'];
+  var currentPage = window.location.pathname.split('/').pop();
+  if (pages.indexOf(currentPage) === -1) return;
+
+  ['6e1f45fcf62100edceb6840e1b18b350', '060ddc4332db8af41a517b49e6af45cd', 'feb82c9202ba87c1473316862ae4a5a9'].forEach(function (content) {
+    var meta = document.createElement('meta');
+    meta.name = 'monetag';
+    meta.content = content;
+    document.head.appendChild(meta);
+  });
+
+  var script = document.createElement('script');
+  script.src = 'https://quge5.com/88/tag.min.js';
+  script.setAttribute('data-zone', '316868');
+  script.async = true;
+  script.setAttribute('data-cfasync', 'false');
+  document.head.appendChild(script);
+})();
