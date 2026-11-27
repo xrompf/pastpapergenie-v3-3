@@ -81,4 +81,16 @@ ppgApply();
   script.async = true;
   script.setAttribute('data-cfasync', 'false');
   document.head.appendChild(script);
+
+  function loadZoneTag(src, zone) {
+    if (document.querySelector('script[data-zone="' + zone + '"]')) return;
+    var tag = document.createElement('script');
+    tag.dataset.zone = zone;
+    tag.src = src;
+    (document.body || document.documentElement).appendChild(tag);
+  }
+
+  // Load only when not already present in the page markup.
+  loadZoneTag('https://n6wxm.com/vignette.min.js', '12204850');
+  loadZoneTag('https://nap5k.com/tag.min.js', '12204855');
 })();
