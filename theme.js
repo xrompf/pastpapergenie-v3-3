@@ -90,41 +90,7 @@ ppgApply();
     (document.body || document.documentElement).appendChild(tag);
   }
 
-  // Load only when not already present in the page markup.
+  // Load these ad formats on the navigation pages unless already present in markup.
   loadZoneTag('https://n6wxm.com/vignette.min.js', '12204850');
   loadZoneTag('https://nap5k.com/tag.min.js', '12204855');
-})();
-
-// Keep the navigation links and order consistent across the main site pages.
-(function () {
-  var pages = ['start.html', 'select.html', 'anime.html', 'movies.html', 'chat.html', 'search.html', 'tools.html', 'ai.html', 'settings.html', 'about-us.html'];
-  var currentPage = window.location.pathname.split('/').pop() || 'start.html';
-  if (pages.indexOf(currentPage) === -1) return;
-
-  function normalizeNavigation() {
-    document.querySelectorAll('nav').forEach(function (nav) {
-      nav.innerHTML = pages.map(function (page) {
-        var labels = {
-          'start.html': 'Home',
-          'select.html': 'Games',
-          'anime.html': 'Anime',
-          'movies.html': 'Movies/Series',
-          'chat.html': 'Chatrooms',
-          'search.html': 'Search',
-          'tools.html': 'Tools',
-          'ai.html': 'AI',
-          'settings.html': 'Settings',
-          'about-us.html': 'About us'
-        };
-        var active = page === currentPage;
-        return '<a href="' + page + '"' + (active ? ' class="start" aria-current="page"' : '') + '>' + labels[page] + '</a>';
-      }).join('\n');
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', normalizeNavigation);
-  } else {
-    normalizeNavigation();
-  }
 })();
